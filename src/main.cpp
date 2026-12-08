@@ -9,18 +9,9 @@
 #include <string>
 #include <vector>
 #include <clocale>
+#include "uvm_isa.hpp"
 
-constexpr size_t kInstructionSize = 6;
-using EncodedInstruction = std::array<uint8_t, kInstructionSize>;
 
-struct Instruction {
-    std::string mnemonic;
-    uint32_t a = 0;
-    uint64_t b = 0;
-    uint64_t c = 0;
-    bool has_b = false;
-    bool has_c = false;
-};
 
 struct CliArgs {
     std::string input_path;
@@ -62,21 +53,6 @@ uint32_t opcode_from_mnemonic(const std::string& op) {
         return 49;
     }
     throw std::runtime_error("Неизвестная команда: " + op);
-}
-
-std::string mnemonic_from_opcode(uint32_t a) {
-    switch (a) {
-        case 6:
-            return "load_const";
-        case 119:
-            return "read_mem";
-        case 53:
-            return "write_mem";
-        case 49:
-            return "popcnt";
-        default:
-            throw std::runtime_error("Неизвестный код операции A=" + std::to_string(a));
-    }
 }
 
 void validate_instruction(const Instruction& ins, size_t line_num) {

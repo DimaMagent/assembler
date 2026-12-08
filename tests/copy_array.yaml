@@ -1,0 +1,102 @@
+program:
+  # 1. Инициализация исходного массива [10, 20, 30, 40, 50] по адресам 10..14
+  - op: load_const
+    B: 10
+    C: 0          # R0 = 10 (адрес назначения)
+  - op: load_const
+    B: 10
+    C: 1          # R1 = 10 (значение)
+  - op: write_mem
+    B: 0          # mem[R0] = R1 -> mem[10] = 10
+    C: 1
+
+  - op: load_const
+    B: 11
+    C: 0
+  - op: load_const
+    B: 20
+    C: 1
+  - op: write_mem
+    B: 0          # mem[11] = 20
+    C: 1
+
+  - op: load_const
+    B: 12
+    C: 0
+  - op: load_const
+    B: 30
+    C: 1
+  - op: write_mem
+    B: 0          # mem[12] = 30
+    C: 1
+
+  - op: load_const
+    B: 13
+    C: 0
+  - op: load_const
+    B: 40
+    C: 1
+  - op: write_mem
+    B: 0          # mem[13] = 40
+    C: 1
+
+  - op: load_const
+    B: 14
+    C: 0
+  - op: load_const
+    B: 50
+    C: 1
+  - op: write_mem
+    B: 0          # mem[14] = 50
+    C: 1
+
+  # 2. Копирование массива из адресов 10..14 в адреса 20..24
+  - op: read_mem
+    B: 2          # R2 = mem[10]
+    C: 10
+  - op: load_const
+    B: 20
+    C: 3          # R3 = 20
+  - op: write_mem
+    B: 3          # mem[20] = R2
+    C: 2
+
+  - op: read_mem
+    B: 2          # R2 = mem[11]
+    C: 11
+  - op: load_const
+    B: 21
+    C: 3          # R3 = 21
+  - op: write_mem
+    B: 3          # mem[21] = R2
+    C: 2
+
+  - op: read_mem
+    B: 2          # R2 = mem[12]
+    C: 12
+  - op: load_const
+    B: 22
+    C: 3          # R3 = 22
+  - op: write_mem
+    B: 3          # mem[22] = R2
+    C: 2
+
+  - op: read_mem
+    B: 2          # R2 = mem[13]
+    C: 13
+  - op: load_const
+    B: 23
+    C: 3          # R3 = 23
+  - op: write_mem
+    B: 3          # mem[23] = R2
+    C: 2
+
+  - op: read_mem
+    B: 2          # R2 = mem[14]
+    C: 14
+  - op: load_const
+    B: 24
+    C: 3          # R3 = 24
+  - op: write_mem
+    B: 3          # mem[24] = R2
+    C: 2
