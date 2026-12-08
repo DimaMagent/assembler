@@ -19,23 +19,22 @@ if errorlevel 1 (
     exit /b %errorlevel%
 )
 
-    echo [3/4] Assembling tests/copy_array.yaml...
-    build\assembler.exe tests\copy_array.yaml build\copy_array.bin
-    if errorlevel 1 (
-        pause
-        exit /b %errorlevel%
-    )
-
-    echo [4/4] Running interpreter on build/copy_array.bin (dump range 10:24)...
-    build\interpreter.exe build\copy_array.bin build\dump.csv 10:24
-    if errorlevel 1 (
-        pause
-        exit /b %errorlevel%
-    )
-
-    echo.
-    echo --- Memory Dump (build/dump.csv) ---
-    type build\dump.csv
+echo [3/4] Assembling tests/popcnt_test.yaml...
+build\assembler.exe tests\popcnt_test.yaml build\popcnt_test.bin
+if errorlevel 1 (
     pause
+    exit /b %errorlevel%
+)
 
+echo [4/4] Running interpreter on build/popcnt_test.bin (dump range 0:13)...
+build\interpreter.exe build\popcnt_test.bin build\popcnt_dump.csv 0:13
+if errorlevel 1 (
+    pause
+    exit /b %errorlevel%
+)
+
+echo.
+echo --- Memory Dump (build/popcnt_dump.csv) ---
+type build\popcnt_dump.csv
+pause
 endlocal

@@ -100,6 +100,15 @@ std::vector<EncodedInstruction> load_instruction_memory(const std::string& filep
     return code_mem;
 }
 
+uint32_t compute_popcnt(uint32_t value) {
+    uint32_t count = 0;
+    while (value != 0) {
+        value &= (value - 1);
+        ++count;
+    }
+    return count;
+}
+
 class VirtualMachine {
 public:
     VirtualMachine() : data_memory_(kDataMemorySize, 0) {
@@ -167,8 +176,13 @@ private:
                 data_memory_[target_addr] = registers_[ins.c];
                 break;
             }
-            case 49: { // popcnt (будет реализован на Этапе 4)
-                throw std::runtime_error("Команда popcnt (A=49) не реализована на данном этапе");
+            case 49: { // popcnt: reg[B] = popcnt(mem[reg[C]])
+                check_register(ins.b);
+                check_register(ins.c);
+                uint32_t source_addr = registers_[ins.c];
+                check_memory(source_addr);
+                registers_[ins.b] = compute_popcnt(data_memory_[source_addr]);
+                break;
             }
             default:
                 throw std::runtime_error("Неизвестная команда A=" + std::to_string(ins.a));
