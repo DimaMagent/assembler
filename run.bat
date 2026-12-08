@@ -19,22 +19,22 @@ if errorlevel 1 (
     exit /b %errorlevel%
 )
 
-echo [3/4] Assembling tests/popcnt_test.yaml...
-build\assembler.exe tests\popcnt_test.yaml build\popcnt_test.bin
+echo [3/4] Assembling tests/vector_popcnt.yaml...
+build\assembler.exe tests\vector_popcnt.yaml build\vector_popcnt.bin
 if errorlevel 1 (
     pause
     exit /b %errorlevel%
 )
 
-echo [4/4] Running interpreter on build/popcnt_test.bin (dump range 0:13)...
-build\interpreter.exe build\popcnt_test.bin build\popcnt_dump.csv 0:13
+echo [4/4] Running interpreter on build/vector_popcnt.bin (dump range 0:4)...
+build\interpreter.exe build\vector_popcnt.bin build\dump.csv 0:4
 if errorlevel 1 (
     pause
     exit /b %errorlevel%
 )
 
 echo.
-echo --- Memory Dump (build/popcnt_dump.csv) ---
-type build\popcnt_dump.csv
+echo --- Memory Dump (build/dump.csv) ---
+type build\dump.csv
 pause
 endlocal

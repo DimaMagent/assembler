@@ -1,0 +1,100 @@
+program:
+  - op: load_const
+    B: 0
+    C: 0
+  - op: load_const
+    B: 5
+    C: 1
+  - op: write_mem
+    B: 0
+    C: 1
+
+  - op: load_const
+    B: 1
+    C: 0
+  - op: load_const
+    B: 10
+    C: 1
+  - op: write_mem
+    B: 0
+    C: 1
+
+  - op: load_const
+    B: 2
+    C: 0
+  - op: load_const
+    B: 42
+    C: 1
+  - op: write_mem
+    B: 0
+    C: 1
+
+  - op: load_const
+    B: 3
+    C: 0
+  - op: load_const
+    B: 85
+    C: 1
+  - op: write_mem
+    B: 0
+    C: 1
+
+  - op: load_const
+    B: 4
+    C: 0
+  - op: load_const
+    B: 170
+    C: 1
+  - op: write_mem
+    B: 0
+    C: 1
+
+  - op: load_const
+    B: 0
+    C: 2
+  - op: popcnt
+    B: 3
+    C: 2
+  - op: write_mem
+    B: 2
+    C: 3
+
+  - op: load_const
+    B: 1
+    C: 2
+  - op: popcnt
+    B: 3
+    C: 2
+  - op: write_mem
+    B: 2
+    C: 3
+
+  - op: load_const
+    B: 2
+    C: 2
+  - op: popcnt
+    B: 3
+    C: 2
+  - op: write_mem
+    B: 2
+    C: 3
+
+  - op: load_const
+    B: 3
+    C: 2
+  - op: popcnt
+    B: 3
+    C: 2
+  - op: write_mem
+    B: 2
+    C: 3
+
+  - op: load_const
+    B: 4
+    C: 2
+  - op: popcnt
+    B: 3
+    C: 2
+  - op: write_mem
+    B: 2
+    C: 3
